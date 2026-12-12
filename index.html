@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8" data-own>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-own>
-<title>Mis finanzas 2027</title>
-<meta name="claude:search" content="App personal de finanzas para un año, en pesos colombianos, con diseño oscuro elegante. Se lleva una lista de compras con casillas, un orden sugerido de qué comprar primero según el dinero del mes, ingresos y gastos mes a mes con gráficos, deudas, ahorros con fondo de emergencia y un recuento del año. Es un presupuesto personal o planificador financiero que se instala en el celular." data-own>
-<meta name="theme-color" content="#09090c" data-own>
-<meta name="apple-mobile-web-app-capable" content="yes" data-own>
-<meta name="mobile-web-app-capable" content="yes" data-own>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-own>
-<meta name="apple-mobile-web-app-title" content="Finanzas" data-own>
-<link rel="manifest" href="manifest.webmanifest" data-own>
-<link rel="apple-touch-icon" href="apple-touch-icon.png" data-own>
-<link rel="icon" href="icon-192.png" data-own>
-<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" data-own>
-<style data-own>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis finanzas</title>
+<meta name="claude:search" content="App personal de finanzas en pesos colombianos, con diseño oscuro elegante. Cada día se anotan los ingresos y los gastos con etiquetas propias como comida, transporte o suscripciones, y el inicio suma todo por mes y por año con gráficos. También tiene lista de compras con orden de prioridad, deudas, ahorros con fondo de emergencia y recuento del año. Es un presupuesto personal o registro de gastos diarios que se instala en el celular.">
+<meta name="theme-color" content="#09090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanzas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
 :root{color-scheme:dark;--bg:#09090c;--card:#141419;--card2:#1c1c24;--line:#ffffff14;--ink:#f4f2f7;--soft:#9a97a6;--dim:#6b6878;--or:#ff7a1a;--vi:#9b6bff;--ok:#3ddc97;--bad:#ff5470;--grad:linear-gradient(135deg,#ff7a1a,#c2410c 45%,#7c3aed);--r:22px;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
@@ -31,19 +31,22 @@ p{margin:0 0 10px}
 aside{position:sticky;top:0;height:100vh;padding:28px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin:0 8px 24px}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:18px}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
 .nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
 .nav a svg{width:20px;height:20px;flex:none}
 .nav a.on{background:var(--card2);color:var(--ink)}
 .nav a.on svg{color:var(--or)}
 main{padding:28px clamp(16px,3vw,36px) 60px;max-width:1240px;width:100%}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
 .iconbtn svg{width:20px;height:20px}
+.iconbtn.g{background:var(--grad);border:0}
 .view{display:none}.view.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.view.on{animation:none}}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 22px;background:radial-gradient(120% 140% at 100% 0%,#ff7a1acc,#c2410c99 30%,#4c1d95aa 60%,#141419 85%);border:1px solid #ffffff1f;margin-bottom:14px}
@@ -57,16 +60,22 @@ main{padding:28px clamp(16px,3vw,36px) 60px;max-width:1240px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#00000055;border:1px solid #ffffff22;font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
 .up{color:var(--ok)}.down{color:var(--bad)}
-.pill{min-height:44px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill{min-height:44px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.pill svg{width:18px;height:18px}
 .pill.main{background:#fff;color:#0b0b0f;border-color:#fff}
 .pill.grad{background:var(--grad);border:0;color:#fff}
+.pill.okb{background:#3ddc97;border:0;color:#062b1c}
 .pill.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.pill.glass{background:#00000055;color:#fff;border-color:#ffffff22}
 .seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .seg button{flex:none;min-height:40px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:600;cursor:pointer}
 .seg button.on{background:#fff;color:#0b0b0f;border-color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper b{min-width:0;text-align:center;font-size:17px}
 :focus-visible{outline:2px solid var(--or);outline-offset:2px}
 input,select{font-size:16px;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);width:100%}
+input[type=date]{appearance:none;-webkit-appearance:none;display:block}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 label{display:block;font-weight:600;font-size:14px;color:var(--soft);margin-bottom:12px}
 label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
@@ -78,7 +87,11 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .item .nm{font-weight:700}
 .item .meta{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;align-items:center}
 .item .amt{text-align:end;font-weight:800;white-space:nowrap}
+.amt.in{color:var(--ok)}
 .item.done .nm{text-decoration:line-through;color:var(--dim)}
+.item.tap{cursor:pointer}
+.dot{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none;font-weight:800;font-size:16px}
+.dot.in{background:#3ddc9722;color:var(--ok)}.dot.out{background:#ff7a1a22;color:#ffa35c}
 .chk{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff40;background:transparent;flex:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .chk.on{background:var(--grad);border:0}
 .chk svg{width:16px;height:16px;opacity:0}.chk.on svg{opacity:1}
@@ -88,30 +101,33 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .tag.nec{background:#ff7a1a22;color:#ffa35c}.tag.gus{background:#9b6bff22;color:#c4a6ff}
 .tag.ok{background:#3ddc9722;color:var(--ok)}.tag.no{background:#ff547022;color:#ff8fa1}
 .empty{padding:22px;border:1.5px dashed #ffffff22;border-radius:18px;color:var(--soft);text-align:center}
+.day{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);font-weight:700;padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.day:first-child{padding-top:0}.day span:last-child{white-space:nowrap}
+#kpis .card{padding:14px 12px}#kpis .lab{font-size:12px}
+#mTot .mo.sm,#kpis .mo.sm{font-size:clamp(15px,4.4vw,20px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+.tags button{min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.tags button.on{background:#fff;color:#0b0b0f}
+.tags button.x{padding-right:10px}
+.hb{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb b{white-space:nowrap}
+.hb .bar{height:10px}
+.hb .bar.in i{background:linear-gradient(90deg,#1f9e6c,#3ddc97)}
 .chart{display:flex;align-items:flex-end;gap:5px;height:190px}
 .chart .m{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
 .chart .m i{flex:1;border-radius:6px 6px 2px 2px;min-height:2px}
-.chart .m.cur i.a{background:linear-gradient(#ffb070,#ff7a1a)}
 .ax{display:flex;gap:5px;font-size:12px;color:var(--dim);margin-top:8px}.ax span{flex:1;text-align:center}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .ca{background:#c4a6ff}.cb{background:var(--or)}.cp{background:var(--ok)}.cn{background:var(--bad)}
-.sav{position:relative;height:170px;display:flex;gap:5px}
-.sav .m{flex:1;position:relative}
-.sav .m i{position:absolute;left:8%;right:8%;border-radius:5px}
-.sav::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #ffffff30}
 svg.line{width:100%;height:170px;display:block}
-.months{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.mcard .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.mcard .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mcard label{margin:0;font-size:12px}
-.mcard input{min-height:42px;padding:8px 10px;font-size:16px}
 .big2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:14px}
 .tabbar{display:none}
-dialog{border:1px solid var(--line);border-radius:26px;padding:0;width:min(520px,100vw);background:#121217;color:var(--ink);max-height:90vh}
+dialog{border:1px solid var(--line);border-radius:26px;padding:0;width:min(520px,100vw);background:#121217;color:var(--ink);max-height:92vh}
 dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
 dialog form{padding:22px 20px calc(20px + var(--safeb))}
+.amtin{font-size:34px;font-weight:800;min-height:64px;text-align:center;letter-spacing:-.02em}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--safeb));transform:translateX(-50%);background:#fff;color:#0b0b0f;padding:8px 8px 8px 18px;border-radius:99px;display:none;z-index:30;max-width:92vw;font-weight:600;font-size:15px}
 .toast.on{display:flex;gap:12px;align-items:center}
 .toast button{min-height:36px;padding:4px 14px;border-radius:99px;border:0;background:#0b0b0f;color:#fff;font-weight:700;cursor:pointer}
@@ -119,6 +135,8 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
 .steps{counter-reset:s;padding:0;list-style:none;margin:0}
 .steps li{counter-increment:s;padding-left:38px;position:relative;margin-bottom:10px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:13px}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.addrow .pill{min-height:54px;font-size:16px;border-radius:18px}
 @media(max-width:860px){
   .app{grid-template-columns:minmax(0,1fr)}
   aside{display:none}
@@ -132,9 +150,7 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
 </style>
 </head>
 <body>
-<script type="application/json" id="datos" data-own>{"v":1,"guardado":0,"umbralGrande":1000000,"pctFondo":50,"meses":[{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0},{"ing":0,"fij":0,"var":0}],"compras":[],"deudas":[],"metas":[],"fondo":{"meses":3,"ahorrado":0}}</script>
-
-<svg width="0" height="0" style="position:absolute" data-own>
+<svg width="0" height="0" style="position:absolute">
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
@@ -144,75 +160,96 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
   <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
 
-<div class="app" data-own>
+<div class="app">
   <aside>
-    <div class="logo"><i>$</i>Finanzas 2027</div>
+    <div class="logo"><i>$</i>Mis finanzas</div>
     <nav class="nav" id="side"></nav>
   </aside>
   <main>
     <!-- INICIO -->
     <section class="view" id="v-inicio">
       <div class="top">
-        <div><p class="soft" id="hoy" style="margin:0"></p><h1>Mis finanzas 2027</h1></div>
+        <div><p class="soft" id="hoy" style="margin:0"></p><h1>Mis finanzas <span id="tY"></span></h1></div>
         <a class="iconbtn" href="#ajustes" aria-label="Ajustes y respaldo"><svg><use href="#i-gear"/></svg></a>
       </div>
       <div class="hero">
-        <div class="lab">Ahorro del año hasta ahora</div>
-        <div class="mo" id="hAhorro"></div>
+        <div class="lab" id="hLab">Lo que te queda este mes</div>
+        <div class="mo" id="hSaldo"></div>
         <div class="chips" id="hChips"></div>
         <div class="row" style="margin-bottom:0">
-          <a class="pill main" href="#meses">Registrar mes</a>
-          <a class="pill" href="#compras" style="background:#00000055;color:#fff;text-decoration:none">Ver compras</a>
+          <button class="pill okb" data-add="in"><svg><use href="#i-plus"/></svg>Ingreso</button>
+          <button class="pill main" data-add="out"><svg><use href="#i-minus"/></svg>Gasto</button>
         </div>
       </div>
-      <div class="grid g4" id="kpis" style="margin-bottom:14px"></div>
+      <div class="row" style="justify-content:space-between;margin-top:22px">
+        <h3 style="margin:0">Resumen del año</h3>
+        <div class="stepper"><button class="iconbtn" data-y="-1" aria-label="Año anterior"><svg><use href="#i-l"/></svg></button><b id="yLab"></b><button class="iconbtn" data-y="1" aria-label="Año siguiente"><svg><use href="#i-r"/></svg></button></div>
+      </div>
+      <div class="grid" id="kpis" style="margin-bottom:14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>
       <div class="grid g2" style="margin-bottom:14px">
         <div class="card">
-          <h3>Ingresos y gastos</h3>
+          <h3>Ingresos y gastos por mes</h3>
           <div class="chart" id="gIG"></div><div class="ax" id="axIG"></div>
-          <div class="legend"><span><i class="cb"></i>Ingresos</span><span><i class="ca"></i>Gastos</span></div>
+          <div class="legend"><span><i class="cp"></i>Ingresos</span><span><i class="cb"></i>Gastos</span></div>
         </div>
         <div class="card">
           <h3>Ahorro acumulado</h3>
           <svg class="line" id="gLine" role="img" aria-label="Ahorro acumulado por mes"></svg>
           <div class="ax" id="axLine"></div>
         </div>
+        <div class="card"><h3>En qué se fue tu dinero</h3><div id="tagsYear"></div></div>
+        <div class="card"><div class="row" style="justify-content:space-between;margin:0 0 6px"><h3 style="margin:0">Últimos movimientos</h3><a href="#diario" class="pill sm">Ver todos</a></div><div id="lastMov"></div></div>
       </div>
       <h2 style="margin-top:28px">Recuento del año</h2>
-      <p class="soft">Se arma solo con lo que vas registrando; al cierre de 2027 queda como tu resumen.</p>
+      <p class="soft">Se arma solo con lo que vas anotando; al cierre del año queda como tu resumen.</p>
       <div id="rec"></div>
+    </section>
+
+    <!-- DIARIO -->
+    <section class="view" id="v-diario">
+      <div class="top"><div><h2>Diario</h2><p class="soft" style="margin:0">Anota cada día lo que te entra y lo que gastas.</p></div>
+        <a class="iconbtn" href="#ajustes" aria-label="Ajustes y etiquetas"><svg><use href="#i-gear"/></svg></a></div>
+      <div class="addrow">
+        <button class="pill okb" data-add="in"><svg><use href="#i-plus"/></svg>Ingreso</button>
+        <button class="pill grad" data-add="out"><svg><use href="#i-minus"/></svg>Gasto</button>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="row" style="justify-content:space-between;margin:0 0 14px">
+          <button class="iconbtn" data-m="-1" aria-label="Mes anterior"><svg><use href="#i-l"/></svg></button>
+          <b id="mLab" style="font-size:18px"></b>
+          <button class="iconbtn" data-m="1" aria-label="Mes siguiente"><svg><use href="#i-r"/></svg></button>
+        </div>
+        <div class="grid" id="mTot" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>
+      </div>
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card"><h3>Gastos por etiqueta</h3><div id="mTagsOut"></div></div>
+        <div class="card"><h3>Ingresos por etiqueta</h3><div id="mTagsIn"></div></div>
+      </div>
+      <div class="seg" id="fMov" style="margin-bottom:12px"></div>
+      <div class="card" id="movList"></div>
     </section>
 
     <!-- COMPRAS -->
     <section class="view" id="v-compras">
-      <div class="top"><div><h2>Compras del año</h2><p class="soft" style="margin:0">Toca el círculo cuando compres algo.</p></div>
-        <button class="iconbtn" id="addCompra" aria-label="Agregar compra" style="background:var(--grad);border:0"><svg><use href="#i-plus"/></svg></button></div>
+      <div class="top"><div><h2>Compras planeadas</h2><p class="soft" style="margin:0">Toca el círculo cuando compres algo: se anota solo como gasto del día.</p></div>
+        <button class="iconbtn g" id="addCompra" aria-label="Agregar compra"><svg><use href="#i-plus"/></svg></button></div>
       <div class="seg" id="fCompra"></div>
       <div class="card" style="margin-top:12px" id="tCompras"></div>
       <h2 style="margin-top:30px">Qué comprar primero</h2>
-      <p class="soft">Primero necesidades, luego prioridad y luego lo más barato, según el dinero libre del mes.</p>
+      <p class="soft">Primero necesidades, luego prioridad y luego lo más barato, según lo que te queda del mes.</p>
       <div class="seg" id="mesPrim"></div>
       <div id="resPrim" style="margin-top:12px"></div>
     </section>
 
-    <!-- MESES -->
-    <section class="view" id="v-meses">
-      <div class="top"><div><h2>Mes a mes</h2><p class="soft" style="margin:0">Ahorro = ingresos − gastos fijos − variables − compras del mes.</p></div></div>
-      <div class="card" style="margin-bottom:14px">
-        <h3>Ahorro de cada mes</h3>
-        <div class="sav" id="gAh"></div><div class="ax" id="axAh"></div>
-        <div class="legend"><span><i class="cp"></i>Ahorró</span><span><i class="cn"></i>Gastó de más</span></div>
-      </div>
-      <div class="months" id="tMeses"></div>
-      <p class="dim" style="margin-top:12px;font-size:14px">Fijos: arriendo, servicios, transporte, cuotas. Variables: mercado, salidas, imprevistos.</p>
-    </section>
-
     <!-- DEUDAS -->
     <section class="view" id="v-deudas">
-      <div class="top"><div><h2>Deudas</h2><p class="soft" style="margin:0">Lo que debes y lo que te deben.</p></div>
-        <button class="iconbtn" id="addDeuda" aria-label="Agregar deuda" style="background:var(--grad);border:0"><svg><use href="#i-plus"/></svg></button></div>
+      <div class="top"><div><h2>Deudas</h2><p class="soft" style="margin:0">Para no olvidar lo que debes y lo que te deben. No se suma en Inicio.</p></div>
+        <button class="iconbtn g" id="addDeuda" aria-label="Agregar deuda"><svg><use href="#i-plus"/></svg></button></div>
       <div class="big2" id="resDeu"></div>
       <div class="card" id="tDeudas"></div>
     </section>
@@ -220,7 +257,7 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
     <!-- AHORROS -->
     <section class="view" id="v-ahorros">
       <div class="top"><div><h2>Ahorros y metas</h2><p class="soft" style="margin:0">El fondo de emergencia va antes de las compras grandes.</p></div>
-        <button class="iconbtn" id="addMeta" aria-label="Agregar meta" style="background:var(--grad);border:0"><svg><use href="#i-plus"/></svg></button></div>
+        <button class="iconbtn g" id="addMeta" aria-label="Agregar meta"><svg><use href="#i-plus"/></svg></button></div>
       <div class="hero" id="fondo"></div>
       <h3 style="margin-top:22px">Otras metas</h3>
       <div id="tMetas"></div>
@@ -228,11 +265,17 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
 
     <!-- AJUSTES -->
     <section class="view" id="v-ajustes">
-      <div class="top"><div><h2>Ajustes y respaldo</h2><p class="soft" style="margin:0" id="estado"></p></div></div>
+      <div class="top"><div><h2>Ajustes y respaldo</h2><p class="soft" style="margin:0">Tus datos se guardan solos en este teléfono.</p></div></div>
       <div class="grid g2">
         <div class="card">
+          <h3>Tus etiquetas</h3>
+          <p class="soft" style="font-size:14px">Toca una para quitarla de la lista. Para crear una nueva, escríbela al anotar un ingreso o gasto.</p>
+          <div class="lab" style="margin-bottom:8px">Gastos</div><div class="tags" id="tgOut"></div>
+          <div class="lab" style="margin-bottom:8px">Ingresos</div><div class="tags" id="tgIn"></div>
+        </div>
+        <div class="card">
           <h3>Copia de seguridad</h3>
-          <p class="soft">Tus datos viven solo en este teléfono. Guarda una copia de vez en cuando (en Archivos, iCloud o WhatsApp contigo mismo).</p>
+          <p class="soft">Guarda una copia de vez en cuando (en Archivos, iCloud o WhatsApp contigo mismo).</p>
           <div class="row">
             <button class="pill grad" id="bajar">Guardar copia</button>
             <button class="pill" id="copiar">Copiar datos</button>
@@ -247,12 +290,11 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
             <li>Toca el botón <b>Compartir</b> (el cuadro con la flecha).</li>
             <li>Elige <b>«Agregar a pantalla de inicio»</b> y luego <b>Agregar</b>.</li>
           </ol>
-          <p class="soft" style="font-size:14px">Queda con su ícono y funciona sin internet.</p>
         </div>
         <div class="card">
           <h3>Reglas</h3>
           <label>Desde qué precio una compra es «grande» (COP)<input id="umbral" inputmode="numeric"></label>
-          <label>Parte del dinero libre para el fondo mientras no esté completo (%)<input id="pct" inputmode="numeric"></label>
+          <label>Parte de lo que te queda que va al fondo mientras no esté completo (%)<input id="pct" inputmode="numeric"></label>
           <button class="pill sm" id="borrarTodo" style="color:var(--bad)">Borrar todos los datos</button>
         </div>
       </div>
@@ -260,9 +302,9 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
   </main>
 </div>
 
-<nav class="tabbar" id="tabs" data-own></nav>
+<nav class="tabbar" id="tabs"></nav>
 
-<dialog id="dlg" data-own><form method="dialog" id="dlgForm">
+<dialog id="dlg"><form method="dialog" id="dlgForm">
   <h3 id="dlgT" style="font-size:20px"></h3>
   <div id="dlgB"></div>
   <div class="row" style="justify-content:flex-end;margin-bottom:0">
@@ -271,41 +313,62 @@ ul.pl{padding-left:18px;margin:4px 0;color:var(--soft)}ul.pl b{color:var(--ink)}
     <button class="pill main" id="dlgOk" value="ok">Guardar</button>
   </div>
 </form></dialog>
-<div class="toast" id="toast" data-own><span id="toastT"></span><button id="undo" type="button">Deshacer</button></div>
+<div class="toast" id="toast"><span id="toastT"></span><button id="undo" type="button">Deshacer</button></div>
 
-<script data-own>
+<script>
 {
-const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const COR = MESES.map(m => m.slice(0,3));
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const KEY = 'finanzas2027';
+const TAGS0 = {in:['Salario','Ventas','Trabajo extra','Regalo','Otro'], out:['Comida','Mercado','Transporte','Suscripciones','Servicios','Arriendo','Salud','Ropa','Salidas','Compras','Otro']};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => '$ ' + (n<0?'−':'') + Math.abs(Math.round(n||0)).toLocaleString('es-CO');
+const fmt = n => (n<0?'−':'') + '$ ' + Math.abs(Math.round(n||0)).toLocaleString('es-CO');
 const moneyIn = n => { const s = fmt(n), k = s.lastIndexOf('.'); return k>0 ? esc(s.slice(0,k)) + '<i>' + esc(s.slice(k)) + '</i>' : esc(s); };
 const money = (n, cls='') => `<span class="mo ${cls}">${moneyIn(n)}</span>`;
-const num = v => { const d = String(v ?? '').replace(/[^\d-]/g,''); return d ? parseInt(d,10) : 0; };
+const num = v => { const d = String(v ?? '').replace(/[^\d]/g,''); return d ? parseInt(d,10) : 0; };
 const uid = () => Math.random().toString(36).slice(2,9);
-const ic = (id) => `<svg><use href="#i-${id}"/></svg>`;
+const ic = id => `<svg><use href="#i-${id}"/></svg>`;
+const pad = n => String(n).padStart(2,'0');
+const hoyISO = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; };
+const ymd = s => { const [y,m,d] = String(s).split('-').map(Number); return {y, m:m-1, d}; };
+const diaLargo = s => { const {y,m,d} = ymd(s); const w = new Date(y,m,d).getDay(); return `${DIAS[w][0].toUpperCase()+DIAS[w].slice(1)} ${d} de ${MESES[m].toLowerCase()}`; };
 
-const embedded = JSON.parse($('#datos').textContent);
-let D = embedded;
-try { const l = JSON.parse(localStorage.getItem(KEY)); if (l && (l.guardado||0) > (embedded.guardado||0)) D = l; } catch(e) {}
-const norm = d => {
-  d.meses = Array.from({length:12}, (_,i) => Object.assign({ing:0,fij:0,var:0}, d.meses?.[i]));
-  d.compras ||= []; d.deudas ||= []; d.metas ||= []; d.fondo ||= {meses:3,ahorrado:0};
-  d.umbralGrande ??= 1000000; d.pctFondo ??= 50; return d;
-};
-norm(D);
+/* ---------- datos ---------- */
+function blank(){ return {v:2,guardado:0,umbralGrande:1000000,pctFondo:50,mov:[],tags:JSON.parse(JSON.stringify(TAGS0)),compras:[],deudas:[],metas:[],fondo:{meses:3,ahorrado:0,fijos:0}}; }
+function norm(d){
+  d = d || blank();
+  d.mov ||= []; d.compras ||= []; d.deudas ||= []; d.metas ||= [];
+  d.fondo ||= {meses:3,ahorrado:0}; d.fondo.fijos ??= 0;
+  d.tags ||= JSON.parse(JSON.stringify(TAGS0));
+  d.umbralGrande ??= 1000000; d.pctFondo ??= 50;
+  if (Array.isArray(d.meses)) {           // datos de la versión anterior (por mes)
+    let fijos = 0, n = 0;
+    d.meses.forEach((m,i) => {
+      const f = `2027-${pad(i+1)}-01`;
+      if (m.ing) d.mov.push({id:uid(),t:'in',monto:m.ing,fecha:f,tag:'Salario',nota:'Ingreso del mes'});
+      if (m.fij) { d.mov.push({id:uid(),t:'out',monto:m.fij,fecha:f,tag:'Gastos fijos',nota:'Gastos fijos del mes'}); fijos += m.fij; n++; }
+      if (m.var) d.mov.push({id:uid(),t:'out',monto:m.var,fecha:f,tag:'Otro',nota:'Gastos variables del mes'});
+    });
+    if (n && !d.fondo.fijos) d.fondo.fijos = Math.round(fijos/n);
+    for (const c of d.compras) if (c.hecha && !d.mov.some(x=>x.compra===c.id))
+      d.mov.push({id:uid(),t:'out',monto:c.real||c.precio,fecha:`2027-${pad((+c.mesCompra||0)+1)}-01`,tag:'Compras',nota:c.nombre,compra:c.id});
+    delete d.meses; d.v = 2;
+  }
+  return d;
+}
+let D;
+try { D = norm(JSON.parse(localStorage.getItem(KEY))); } catch(e) { D = norm(); }
 try { navigator.storage?.persist?.(); } catch(e) {}
 
-let art = null, timer = null, prev = null, filtro = 'todas', mesSel = null;
+let prev = null, filtro = 'todas', fMov = 'todos';
+const now = new Date();
+let VY = now.getFullYear(), VM = now.getMonth(), mesSel = now.getMonth();
 const toastEl = $('#toast');
-const setEstado = t => $('#estado').textContent = t;
 function save(msg){
   D.guardado = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e) {}
-  if (art) { clearTimeout(timer); timer = setTimeout(publish, 1500); }
   render();
   if (msg) toast(msg);
 }
@@ -313,26 +376,13 @@ function change(fn, msg){ prev = JSON.stringify(D); fn(); save(msg); }
 function toast(t){ $('#toastT').textContent = t; toastEl.classList.add('on'); clearTimeout(toastEl.t); toastEl.t = setTimeout(()=>toastEl.classList.remove('on'), 5000); }
 $('#undo').onclick = () => { if (!prev) return; D = norm(JSON.parse(prev)); prev = null; toastEl.classList.remove('on'); save(); };
 
-function buildHTML(){
-  const doc = new DOMParser().parseFromString(SRC, 'text/html');
-  doc.documentElement.removeAttribute('data-theme');
-  for (const el of [...doc.head.children, ...doc.body.children]) if (!el.hasAttribute('data-own')) el.remove();
-  doc.getElementById('datos').textContent = JSON.stringify(D).replace(/</g,'\\u003c');
-  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
-}
-async function publish(){
-  if ($('#dlg').open) { timer = setTimeout(publish, 1500); return; }
-  try { sessionStorage.setItem(KEY+'y', String(scrollY)); } catch(e) {}
-  try { await art.publish(buildHTML()); } catch(e) {}
-}
-
 /* ---------- navegación ---------- */
-const VIEWS = [['inicio','Inicio','home'],['compras','Compras','bag'],['meses','Meses','cal'],['deudas','Deudas','card'],['ahorros','Ahorros','pig']];
+const VIEWS = [['inicio','Inicio','home'],['diario','Diario','cal'],['compras','Compras','bag'],['deudas','Deudas','card'],['ahorros','Ahorros','pig']];
 const navHTML = VIEWS.map(([k,l,i]) => `<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span></a>`).join('');
 $('#side').innerHTML = navHTML + `<a href="#ajustes" data-v="ajustes" style="margin-top:auto">${ic('gear')}<span>Ajustes y respaldo</span></a>`;
 $('#tabs').innerHTML = navHTML;
 function route(){
-  let v = location.hash.slice(1); if (!document.getElementById('v-'+v)) v = 'inicio';
+  let v = location.hash.slice(1); if (v === 'meses') v = 'diario'; if (!document.getElementById('v-'+v)) v = 'inicio';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-'+v));
   document.querySelectorAll('[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'inicio') requestAnimationFrame(drawLine);
@@ -340,19 +390,20 @@ function route(){
 addEventListener('hashchange', () => { route(); scrollTo(0,0); });
 
 /* ---------- cálculos ---------- */
-const comprasMes = i => D.compras.filter(c => c.hecha && +c.mesCompra === i).reduce((s,c) => s + (c.real || c.precio), 0);
-const gastoMes = i => D.meses[i].fij + D.meses[i].var + comprasMes(i);
-const ahorroMes = i => D.meses[i].ing - gastoMes(i);
+const enMes = (y,m) => D.mov.filter(x => { const f = ymd(x.fecha); return f.y === y && f.m === m; });
+const enAnio = y => D.mov.filter(x => ymd(x.fecha).y === y);
+const suma = (arr,t) => arr.filter(x=>x.t===t).reduce((s,x)=>s+x.monto,0);
+const ingMes = (y,m) => suma(enMes(y,m),'in'), gasMes = (y,m) => suma(enMes(y,m),'out');
+const porTag = (arr,t) => { const o = {}; for (const x of arr) if (x.t===t) o[x.tag||'Sin etiqueta'] = (o[x.tag||'Sin etiqueta']||0) + x.monto; return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
 const idx = [...Array(12).keys()];
-const conDatos = () => idx.filter(i => D.meses[i].ing || D.meses[i].fij || D.meses[i].var);
 function fondoInfo(){
-  const fijos = D.meses.map(m => m.fij).filter(v => v > 0);
-  const prom = fijos.length ? fijos.reduce((a,b)=>a+b,0) / fijos.length : 0;
+  let prom = D.fondo.fijos || 0;
+  if (!prom) { const g = idx.map(i=>gasMes(VY,i)).filter(v=>v>0); prom = g.length ? g.reduce((a,b)=>a+b,0)/g.length : 0; }
   const meta = Math.round(prom * (D.fondo.meses || 3));
   const pct = meta ? Math.min(100, D.fondo.ahorrado / meta * 100) : 0;
-  return {prom, meta, pct, falta: Math.max(0, meta - D.fondo.ahorrado), completo: meta > 0 && D.fondo.ahorrado >= meta};
+  return {prom, meta, pct, falta: Math.max(0, meta - D.fondo.ahorrado), completo: meta > 0 && D.fondo.ahorrado >= meta, manual: !!D.fondo.fijos};
 }
-const mesActual = () => { const t = new Date(); return t.getFullYear() === 2027 ? t.getMonth() : 0; };
+function tagList(t){ const s = new Set(D.tags[t]); for (const x of D.mov) if (x.t===t && x.tag) s.add(x.tag); return [...s]; }
 
 /* ---------- diálogo ---------- */
 const mesOpts = (v, vacio) => (vacio ? `<option value="">Sin mes</option>` : '') + MESES.map((m,i)=>`<option value="${i}" ${String(v)===String(i)?'selected':''}>${m}</option>`).join('');
@@ -360,7 +411,10 @@ function field(f, v){
   const id = 'f_'+f.k;
   if (f.t === 'sel') return `<label>${f.l}<select id="${id}">${f.o.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`;
   if (f.t === 'mes') return `<label>${f.l}<select id="${id}">${mesOpts(v, f.vacio)}</select></label>`;
-  if (f.t === 'cop') return `<label>${f.l}<input id="${id}" inputmode="numeric" value="${v ? esc(Number(v).toLocaleString('es-CO')) : ''}" placeholder="0"></label>`;
+  if (f.t === 'cop') return `<label>${f.l}<input id="${id}" class="${f.big?'amtin':''}" inputmode="numeric" value="${v ? esc(Number(v).toLocaleString('es-CO')) : ''}" placeholder="$ 0" ${f.req?'required':''}></label>`;
+  if (f.t === 'date') return `<label>${f.l}<input id="${id}" type="date" value="${esc(v)}" required></label>`;
+  if (f.t === 'tag') return `<label>${f.l}<input id="${id}" value="${esc(v)}" placeholder="Escribe o elige una" autocomplete="off"></label>
+    <div class="tags">${tagList(f.tt).map(g=>`<button type="button" data-pick="${esc(g)}" class="${g===v?'on':''}">${esc(g)}</button>`).join('')}</div>`;
   return `<label>${f.l}<input id="${id}" value="${esc(v)}" ${f.req?'required':''}></label>`;
 }
 function dialog(title, fields, obj, onOk, onDel, okText='Guardar'){
@@ -375,11 +429,35 @@ function dialog(title, fields, obj, onOk, onDel, okText='Guardar'){
     e.preventDefault();
     const out = {};
     for (const f of fields) { const v = $('#f_'+f.k).value; out[f.k] = f.t === 'cop' ? num(v) : f.t === 'mes' ? (v === '' ? '' : +v) : v.trim(); }
+    if (fields.some(f => f.req && f.t === 'cop' && !out[f.k])) { $('#f_'+fields.find(f=>f.req&&f.t==='cop'&&!out[f.k]).k).focus(); return; }
     d.close(); onOk(out);
   };
   d.showModal();
+  if (fields[0]?.big) setTimeout(()=>$('#f_'+fields[0].k)?.focus(), 50);
 }
-document.addEventListener('input', e => { if (e.target.inputMode === 'numeric' && !e.target.dataset.mes) { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('es-CO') : ''; } });
+document.addEventListener('input', e => { if (e.target.inputMode === 'numeric') { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('es-CO') : ''; } });
+
+const F_MOV = t => [
+  {k:'monto',l: t==='in' ? '¿Cuánto te entró?' : '¿Cuánto gastaste?',t:'cop',big:1,req:1},
+  {k:'tag',l:'Etiqueta',t:'tag',tt:t},
+  {k:'fecha',l:'Día',t:'date'},
+  {k:'nota',l:'Nota (opcional)'}];
+function movDialog(t, m){
+  const nuevo = !m;
+  const obj = m || {t, fecha: hoyISO(), tag: ''};
+  dialog(nuevo ? (t==='in' ? 'Nuevo ingreso' : 'Nuevo gasto') : (t==='in' ? 'Editar ingreso' : 'Editar gasto'), F_MOV(t), obj, o => {
+    if (!o.tag) o.tag = 'Otro';
+    change(() => {
+      if (!D.tags[t].includes(o.tag)) D.tags[t].push(o.tag);
+      if (nuevo) D.mov.push({id:uid(), t, ...o}); else Object.assign(m, o);
+      if (m?.compra) { const c = D.compras.find(x=>x.id===m.compra); if (c) { c.real = o.monto; c.mesCompra = ymd(o.fecha).m; } }
+    }, nuevo ? (t==='in' ? 'Ingreso anotado' : 'Gasto anotado') : 'Cambios guardados');
+    const f = ymd(o.fecha); VY = f.y; VM = f.m; render();
+  }, nuevo ? null : () => change(() => {
+    D.mov = D.mov.filter(x => x !== m);
+    if (m.compra) { const c = D.compras.find(x=>x.id===m.compra); if (c) { c.hecha = false; delete c.real; delete c.mesCompra; } }
+  }, 'Eliminado'));
+}
 const F_COMPRA = [
   {k:'nombre',l:'Qué quieres comprar',req:1},
   {k:'precio',l:'Precio aproximado (COP)',t:'cop'},
@@ -399,84 +477,109 @@ const F_META = [
   {k:'objetivo',l:'Cuánto necesitas (COP)',t:'cop'},
   {k:'ahorrado',l:'Cuánto llevas (COP)',t:'cop'},
   {k:'fecha',l:'Para cuándo (opcional)'}];
-const abono = (title, onOk) => dialog(title, [{k:'monto',l:'Monto (COP)',t:'cop'}], {}, o => o.monto && onOk(o.monto), null, 'Abonar');
+const abono = (title, onOk) => dialog(title, [{k:'monto',l:'Monto (COP)',t:'cop',big:1,req:1}], {}, o => o.monto && onOk(o.monto), null, 'Abonar');
 const tipoTag = t => `<span class="tag ${t}">${t==='nec'?'Necesidad':'Gusto'}</span>`;
+
+/* ---------- piezas ---------- */
+const movItem = x => `<div class="item tap" data-mov="${x.id}" role="button" tabindex="0">
+  <span class="dot ${x.t}">${x.t==='in'?'+':'−'}</span>
+  <div class="tx"><div class="nm">${esc(x.tag||'Sin etiqueta')}</div><div class="meta">${x.nota?esc(x.nota):(x.t==='in'?'Ingreso':'Gasto')}</div></div>
+  <div class="amt ${x.t}">${x.t==='in'?'+':'−'}${esc(fmt(x.monto))}</div></div>`;
+const hbars = (rows, cls='') => { const mx = Math.max(1, ...rows.map(r=>r[1])); const tot = rows.reduce((s,r)=>s+r[1],0);
+  return rows.length ? rows.map(([k,v]) => `<div class="hb"><span>${esc(k)}</span><div class="bar ${cls}"><i style="width:${v/mx*100}%"></i></div><b>${esc(fmt(v))} <span class="dim" style="font-weight:600">${Math.round(v/tot*100)}%</span></b></div>`).join('') : `<p class="dim" style="margin:0">Nada anotado todavía.</p>`; };
 
 /* ---------- gráfico de línea ---------- */
 function drawLine(){
   const svg = $('#gLine'); const w = svg.clientWidth, h = 170; if (!w) return;
-  let acc = 0; const pts = idx.map(i => acc += ahorroMes(i));
-  const mx = Math.max(1, ...pts), mn = Math.min(0, ...pts), pad = 12;
-  const x = i => pad + i * (w - 2*pad) / 11, y = v => pad + (mx - v) / (mx - mn || 1) * (h - 2*pad);
+  let acc = 0; const pts = idx.map(i => acc += ingMes(VY,i) - gasMes(VY,i));
+  const mx = Math.max(1, ...pts), mn = Math.min(0, ...pts), p = 12;
+  const x = i => p + i * (w - 2*p) / 11, y = v => p + (mx - v) / (mx - mn || 1) * (h - 2*p);
   const path = pts.map((v,i) => `${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
-  const cur = mesActual();
+  const cur = VY === now.getFullYear() ? now.getMonth() : 11;
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.innerHTML = `<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9b6bff" stop-opacity=".45"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></linearGradient>
     <linearGradient id="ls" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs>
-    <line x1="${pad}" x2="${w-pad}" y1="${y(0)}" y2="${y(0)}" stroke="#ffffff22" stroke-dasharray="4 4"/>
+    <line x1="${p}" x2="${w-p}" y1="${y(0)}" y2="${y(0)}" stroke="#ffffff22" stroke-dasharray="4 4"/>
     <path d="${path}L${x(11)},${y(mn)}L${x(0)},${y(mn)}Z" fill="url(#lg)"/>
     <path d="${path}" fill="none" stroke="url(#ls)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(cur)}" cy="${y(pts[cur])}" r="6" fill="#fff" stroke="#9b6bff" stroke-width="3"/>
-    <text x="${Math.min(w-pad, Math.max(pad, x(cur)))}" y="${Math.max(14, y(pts[cur]) - 14)}" fill="#fff" font-size="13" font-weight="700" text-anchor="${cur>8?'end':cur<2?'start':'middle'}">${esc(fmt(pts[cur]))}</text>`;
+    <text x="${Math.min(w-p, Math.max(p, x(cur)))}" y="${Math.max(14, y(pts[cur]) - 14)}" fill="#fff" font-size="13" font-weight="700" text-anchor="${cur>8?'end':cur<2?'start':'middle'}">${esc(fmt(pts[cur]))}</text>`;
 }
 const lro = new ResizeObserver(drawLine); lro.observe($('#gLine'));
 
 /* ---------- render ---------- */
 function render(){
   const fi = fondoInfo();
-  const ahorroAnual = idx.reduce((s,i)=>s+ahorroMes(i),0);
-  const ingA = D.meses.reduce((s,m)=>s+m.ing,0), gasA = idx.reduce((s,i)=>s+gastoMes(i),0);
+  const yMov = enAnio(VY);
+  const ingA = suma(yMov,'in'), gasA = suma(yMov,'out'), ahA = ingA - gasA;
+  const cy = now.getFullYear(), cm = now.getMonth();
+  const ingH = ingMes(cy,cm), gasH = gasMes(cy,cm);
   const hechas = D.compras.filter(c=>c.hecha);
-  const debo = D.deudas.filter(d=>d.tipo==='debo').reduce((s,d)=>s+Math.max(0,d.total-d.pagado),0);
-  const deben = D.deudas.filter(d=>d.tipo==='deben').reduce((s,d)=>s+Math.max(0,d.total-d.pagado),0);
-  const cur = mesActual();
 
   /* inicio */
-  $('#hoy').textContent = new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
-  $('#hAhorro').innerHTML = moneyIn(ahorroAnual);
-  $('#hChips').innerHTML = `<span class="chip">Fondo de emergencia ${fi.meta ? Math.round(fi.pct)+'%' : 'sin calcular'}</span>
-    <span class="chip">${hechas.length} de ${D.compras.length} compras</span>
-    <span class="chip ${ahorroMes(cur)>=0?'up':'down'}">${MESES[cur]}: ${esc(fmt(ahorroMes(cur)))}</span>`;
-  $('#kpis').innerHTML = [[ingA,'Ingresos del año'],[gasA,'Gastos del año'],[debo,'Lo que debo'],[deben,'Lo que me deben']]
+  $('#hoy').textContent = now.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  $('#tY').textContent = VY; $('#yLab').textContent = VY;
+  $('#hLab').textContent = `Lo que te queda en ${MESES[cm].toLowerCase()}`;
+  $('#hSaldo').innerHTML = moneyIn(ingH - gasH);
+  $('#hChips').innerHTML = `<span class="chip up">Entró ${esc(fmt(ingH))}</span><span class="chip">Gastaste ${esc(fmt(gasH))}</span>
+    <span class="chip">Hoy: ${esc(fmt(suma(D.mov.filter(x=>x.fecha===hoyISO()),'out')))} en gastos</span>`;
+  $('#kpis').innerHTML = [[ingA,`Ingresos ${VY}`],[gasA,`Gastos ${VY}`],[ahA,`Ahorro ${VY}`]]
     .map(([v,l]) => `<div class="card"><div class="lab">${l}</div>${money(v,'sm')}</div>`).join('');
-  const maxIG = Math.max(1, ...idx.map(i=>Math.max(D.meses[i].ing, gastoMes(i))));
-  $('#gIG').innerHTML = idx.map(i => `<div class="m ${i===cur?'cur':''}" title="${MESES[i]}: ingresos ${esc(fmt(D.meses[i].ing))}, gastos ${esc(fmt(gastoMes(i)))}"><i class="a cb" style="height:${D.meses[i].ing/maxIG*100}%"></i><i class="ca" style="height:${gastoMes(i)/maxIG*100}%"></i></div>`).join('');
-  $('#axIG').innerHTML = $('#axAh').innerHTML = $('#axLine').innerHTML = COR.map(c=>`<span>${c[0]}</span>`).join('');
+  const maxIG = Math.max(1, ...idx.map(i=>Math.max(ingMes(VY,i), gasMes(VY,i))));
+  $('#gIG').innerHTML = idx.map(i => `<div class="m" title="${MESES[i]}: ingresos ${esc(fmt(ingMes(VY,i)))}, gastos ${esc(fmt(gasMes(VY,i)))}"><i class="cp" style="height:${ingMes(VY,i)/maxIG*100}%"></i><i class="cb" style="height:${gasMes(VY,i)/maxIG*100}%"></i></div>`).join('');
+  $('#axIG').innerHTML = $('#axLine').innerHTML = COR.map(c=>`<span>${c[0]}</span>`).join('');
   drawLine();
+  $('#tagsYear').innerHTML = hbars(porTag(yMov,'out').slice(0,8));
+  const last = [...D.mov].sort((a,b)=> b.fecha.localeCompare(a.fecha) || 0).slice(0,5);
+  $('#lastMov').innerHTML = last.length ? last.map(movItem).join('') : `<div class="empty">Toca <b>Ingreso</b> o <b>Gasto</b> para anotar lo primero.</div>`;
 
-  const conD = conDatos();
-  const mejor = conD.length ? conD.reduce((a,b)=>ahorroMes(b)>ahorroMes(a)?b:a) : null;
-  const peor = conD.length ? conD.reduce((a,b)=>ahorroMes(b)<ahorroMes(a)?b:a) : null;
-  const pendC = D.compras.filter(c=>!c.hecha), deuP = D.deudas.filter(d=>d.total-d.pagado>0);
+  const conD = idx.filter(i => ingMes(VY,i) || gasMes(VY,i));
+  const ah = i => ingMes(VY,i) - gasMes(VY,i);
+  const mejor = conD.length ? conD.reduce((a,b)=>ah(b)>ah(a)?b:a) : null;
+  const peor = conD.length ? conD.reduce((a,b)=>ah(b)<ah(a)?b:a) : null;
+  const pendC = D.compras.filter(c=>!c.hecha);
   const metasAh = D.metas.reduce((s,g)=>s+g.ahorrado,0);
   $('#rec').innerHTML = `<div class="grid g2">
-    <div class="card"><div class="lab">Lo que compré</div>${money(hechas.reduce((s,c)=>s+(c.real||c.precio),0),'md')}
-      ${hechas.length?`<ul class="pl">${hechas.map(c=>`<li><b>${esc(c.nombre)}</b> · ${esc(fmt(c.real||c.precio))} · ${MESES[c.mesCompra]||''}</li>`).join('')}</ul>`:'<p class="dim">Nada todavía.</p>'}</div>
+    <div class="card"><div class="lab">Lo que compré de mi lista</div>${money(hechas.reduce((s,c)=>s+(c.real||c.precio),0),'md')}
+      ${hechas.length?`<ul class="pl">${hechas.map(c=>`<li><b>${esc(c.nombre)}</b> · ${esc(fmt(c.real||c.precio))}${c.mesCompra!=null?' · '+MESES[c.mesCompra]:''}</li>`).join('')}</ul>`:'<p class="dim">Nada todavía.</p>'}</div>
     <div class="card"><div class="lab">Lo que ahorré</div>${money(D.fondo.ahorrado + metasAh,'md')}
       <ul class="pl"><li>Fondo de emergencia: <b>${esc(fmt(D.fondo.ahorrado))}</b>${fi.meta?` (${Math.round(fi.pct)}%)`:''}</li>
       ${D.metas.map(g=>`<li>${esc(g.nombre)}: <b>${esc(fmt(g.ahorrado))}</b> de ${esc(fmt(g.objetivo))}</li>`).join('')}
-      ${mejor!=null?`<li>Mejor mes: <b>${MESES[mejor]}</b> (${esc(fmt(ahorroMes(mejor)))})</li><li>Mes más difícil: <b>${MESES[peor]}</b> (${esc(fmt(ahorroMes(peor)))})</li>`:''}</ul></div>
-    <div class="card"><div class="lab">Lo que quedó pendiente</div>${money(pendC.reduce((s,c)=>s+c.precio,0)+debo,'md')}
-      ${pendC.length||deuP.length?`<ul class="pl">${pendC.map(c=>`<li><b>${esc(c.nombre)}</b> · ${esc(fmt(c.precio))}</li>`).join('')}${deuP.map(d=>`<li>${d.tipo==='debo'?'Pagar a':'Cobrar a'} <b>${esc(d.nombre)}</b> · ${esc(fmt(d.total-d.pagado))}</li>`).join('')}</ul>`:'<p class="dim">Nada pendiente.</p>'}</div>
+      ${mejor!=null?`<li>Mejor mes: <b>${MESES[mejor]}</b> (${esc(fmt(ah(mejor)))})</li><li>Mes más difícil: <b>${MESES[peor]}</b> (${esc(fmt(ah(peor)))})</li>`:''}</ul></div>
+    <div class="card"><div class="lab">Compras que quedaron pendientes</div>${money(pendC.reduce((s,c)=>s+c.precio,0),'md')}
+      ${pendC.length?`<ul class="pl">${pendC.map(c=>`<li><b>${esc(c.nombre)}</b> · ${esc(fmt(c.precio))}</li>`).join('')}</ul>`:'<p class="dim">Nada pendiente.</p>'}</div>
   </div>`;
+
+  /* diario */
+  const mm = enMes(VY,VM);
+  $('#mLab').textContent = `${MESES[VM]} ${VY}`;
+  const mi = suma(mm,'in'), mg = suma(mm,'out');
+  $('#mTot').innerHTML = `<div><div class="lab">Entró</div>${money(mi,'sm up')}</div><div><div class="lab">Gastaste</div>${money(mg,'sm')}</div><div><div class="lab">Te queda</div>${money(mi-mg,'sm '+(mi-mg<0?'down':''))}</div>`;
+  $('#mTagsOut').innerHTML = hbars(porTag(mm,'out'));
+  $('#mTagsIn').innerHTML = hbars(porTag(mm,'in'),'in');
+  $('#fMov').innerHTML = [['todos','Todo'],['out','Gastos'],['in','Ingresos'],...tagList('out').filter(g=>mm.some(x=>x.tag===g)).map(g=>['tag:'+g,g])]
+    .map(([k,l]) => `<button data-fm="${esc(k)}" class="${fMov===k?'on':''}">${esc(l)}</button>`).join('');
+  const vis = mm.filter(x => fMov==='todos' || x.t===fMov || (fMov.startsWith('tag:') && x.tag===fMov.slice(4)));
+  const dias = [...new Set(vis.map(x=>x.fecha))].sort().reverse();
+  $('#movList').innerHTML = dias.length ? dias.map(f => { const dx = vis.filter(x=>x.fecha===f); const tg = suma(dx,'out'), ti = suma(dx,'in');
+      return `<div class="day"><span>${esc(diaLargo(f))}</span><span>${ti?`<span class="up">+${esc(fmt(ti))}</span> `:''}${tg?`−${esc(fmt(tg))}`:''}</span></div>${dx.map(movItem).join('')}`; }).join('')
+    : `<div class="empty">No hay nada anotado en ${MESES[VM].toLowerCase()}.<br>Toca <b>Ingreso</b> o <b>Gasto</b>.</div>`;
 
   /* compras */
   $('#fCompra').innerHTML = [['todas','Todas'],['pend','Pendientes'],['hechas','Compradas'],['nec','Necesidades'],['gus','Gustos']]
     .map(([k,l]) => `<button data-f="${k}" class="${filtro===k?'on':''}">${l}</button>`).join('');
   const lista = D.compras.filter(c => filtro==='todas' || (filtro==='pend'&&!c.hecha) || (filtro==='hechas'&&c.hecha) || c.tipo===filtro);
-  $('#tCompras').innerHTML = !D.compras.length ? `<div class="empty">Aún no hay compras.<br>Toca <b>+</b> para empezar tu lista.</div>` :
+  $('#tCompras').innerHTML = !D.compras.length ? `<div class="empty">Aún no hay compras planeadas.<br>Toca <b>+</b> para empezar tu lista.</div>` :
     (lista.length ? lista.map(c => `<div class="item ${c.hecha?'done':''}">
       <button class="chk ${c.hecha?'on':''}" data-chk="${c.id}" aria-label="${c.hecha?'Desmarcar':'Marcar como comprado'}: ${esc(c.nombre)}">${ic('ok')}</button>
       <div class="tx"><div class="nm">${esc(c.nombre)}</div><div class="meta">${tipoTag(c.tipo)}<span>Prioridad ${['','alta','media','baja'][c.prio]||''}</span>
-        <span>${c.hecha ? '· Comprado en '+(MESES[c.mesCompra]||'') : (c.mesPlan!==''&&c.mesPlan!=null ? '· '+MESES[c.mesPlan] : '')}</span>${c.nota?`<span>· ${esc(c.nota)}</span>`:''}</div></div>
+        <span>${c.hecha ? '· Comprado'+(c.mesCompra!=null?' en '+MESES[c.mesCompra]:'') : (c.mesPlan!==''&&c.mesPlan!=null ? '· '+MESES[c.mesPlan] : '')}</span>${c.nota?`<span>· ${esc(c.nota)}</span>`:''}</div></div>
       <div class="amt">${esc(fmt(c.hecha&&c.real?c.real:c.precio))}</div>
       <button class="edit" data-ec="${c.id}" aria-label="Editar ${esc(c.nombre)}">${ic('pen')}</button></div>`).join('') : `<div class="empty">Nada en este filtro.</div>`) +
     (D.compras.length ? `<div class="row" style="justify-content:space-between;margin-bottom:0"><span class="soft">Total de la lista</span><b>${esc(fmt(D.compras.reduce((s,c)=>s+c.precio,0)))}</b></div>` : '');
 
-  if (mesSel == null) mesSel = cur;
   $('#mesPrim').innerHTML = COR.map((m,i)=>`<button data-ms="${i}" class="${mesSel===i?'on':''}">${m}</button>`).join('');
-  const m = mesSel, M = D.meses[m];
-  const libre = M.ing - M.fij - M.var - comprasMes(m);
+  const libre = ingMes(VY,mesSel) - gasMes(VY,mesSel);
   const aporte = fi.completo || !fi.meta ? 0 : Math.min(fi.falta, Math.max(0, Math.round(libre * D.pctFondo / 100)));
   let resta = libre - aporte;
   const pend = D.compras.filter(c=>!c.hecha).sort((a,b)=> (a.tipo===b.tipo?0:a.tipo==='nec'?-1:1) || (+a.prio - +b.prio) || a.precio-b.precio);
@@ -488,42 +591,35 @@ function render(){
     return `<div class="item"><span class="chk" style="border-color:#ffffff22;font-weight:800;font-size:13px;cursor:default">${i+1}</span>
       <div class="tx"><div class="nm">${esc(c.nombre)}</div><div class="meta">${tipoTag(c.tipo)}${est}</div></div><div class="amt">${esc(fmt(c.precio))}</div></div>`;
   });
-  $('#resPrim').innerHTML = `<div class="grid g4" style="margin-bottom:14px">
-      <div class="card"><div class="lab">Dinero libre en ${MESES[m]}</div>${money(libre,'sm')}</div>
+  $('#resPrim').innerHTML = `<div class="grid g3" style="margin-bottom:14px">
+      <div class="card"><div class="lab">Te queda en ${MESES[mesSel].toLowerCase()}</div>${money(libre,'sm')}</div>
       <div class="card"><div class="lab">Para el fondo de emergencia</div>${money(aporte,'sm')}</div>
       <div class="card" style="border-color:#ff7a1a66"><div class="lab">Disponible para compras</div>${money(libre-aporte,'sm')}</div></div>` +
-    (!M.ing ? `<div class="empty" style="margin-bottom:12px">Escribe los ingresos y gastos de ${MESES[m]} en <a href="#meses" style="color:var(--or)">Meses</a> para calcular cuánto tienes.</div>` : '') +
+    (!ingMes(VY,mesSel) ? `<div class="empty" style="margin-bottom:12px">Anota tus ingresos de ${MESES[mesSel].toLowerCase()} en <a href="#diario" style="color:var(--or)">Diario</a> para calcular cuánto tienes.</div>` : '') +
     (!fi.completo && fi.meta ? `<p class="soft">Mientras el fondo no esté completo, las compras de ${esc(fmt(D.umbralGrande))} o más quedan en espera.</p>` : '') +
     `<div class="card">${pend.length ? filas.join('') : `<div class="empty">No hay compras pendientes.</div>`}</div>`;
 
-  /* meses */
-  const maxA = Math.max(1, ...idx.map(i=>Math.abs(ahorroMes(i))));
-  $('#gAh').innerHTML = idx.map(i => { const a = ahorroMes(i), h = Math.abs(a)/maxA*50; return `<div class="m" title="${MESES[i]}: ${esc(fmt(a))}"><i class="${a>=0?'cp':'cn'}" style="height:${h}%;${a>=0?'bottom:50%':'top:50%'}"></i></div>`; }).join('');
-  const act = document.activeElement?.dataset?.mes != null ? {...document.activeElement.dataset} : null;
-  $('#tMeses').innerHTML = idx.map(i => `<div class="mcard"><div class="hd"><b>${MESES[i]}</b><span class="${ahorroMes(i)<0?'down':ahorroMes(i)>0?'up':'dim'}" style="font-weight:800">${esc(fmt(ahorroMes(i)))}</span></div>
-    <div class="ins">${[['ing','Ingresos'],['fij','Fijos'],['var','Variables']].map(([k,l])=>`<label>${l}<input inputmode="numeric" data-mes="${i}" data-k="${k}" value="${D.meses[i][k]?D.meses[i][k].toLocaleString('es-CO'):''}" placeholder="0" aria-label="${l} de ${MESES[i]}"></label>`).join('')}</div>
-    ${comprasMes(i)?`<p class="dim" style="font-size:13px;margin:8px 0 0">Compras del mes: ${esc(fmt(comprasMes(i)))}</p>`:''}</div>`).join('');
-  if (act) { const el = document.querySelector(`[data-mes="${act.mes}"][data-k="${act.k}"]`); if (el) { el.focus(); el.select?.(); } }
-
   /* deudas */
+  const debo = D.deudas.filter(d=>d.tipo==='debo').reduce((s,d)=>s+Math.max(0,d.total-d.pagado),0);
+  const deben = D.deudas.filter(d=>d.tipo==='deben').reduce((s,d)=>s+Math.max(0,d.total-d.pagado),0);
   $('#resDeu').innerHTML = `<div class="card"><div class="lab">Me falta por pagar</div>${money(debo,'md')}</div><div class="card"><div class="lab">Me falta por cobrar</div>${money(deben,'md')}</div>`;
   $('#tDeudas').innerHTML = !D.deudas.length ? `<div class="empty">Sin deudas registradas.<br>Toca <b>+</b> para agregar lo que debes o te deben.</div>` :
     D.deudas.map(d => { const falta = Math.max(0,d.total-d.pagado), p = d.total ? Math.min(100,d.pagado/d.total*100) : 0;
       return `<div class="item ${falta===0&&d.total?'done':''}" style="flex-wrap:wrap">
         <div class="tx" style="flex-basis:60%"><div class="nm">${esc(d.nombre)}</div><div class="meta"><span class="tag ${d.tipo==='debo'?'no':'ok'}">${d.tipo==='debo'?'Yo debo':'Me deben'}</span>
           ${d.cuota?`<span>Cuota ${esc(fmt(d.cuota))}</span>`:''}${d.fecha?`<span>· Hasta ${esc(d.fecha)}</span>`:''}</div></div>
-        <div class="amt">${esc(fmt(falta))}<div class="dim" style="font-size:12px;font-weight:600">de ${esc(fmt(d.total))}</div></div>
+        <div class="amt">${esc(fmt(falta))}<div class="dim" style="font-size:12px;font-weight:600">falta de ${esc(fmt(d.total))}</div></div>
         <div style="flex-basis:100%;display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div>
-          <button class="pill sm" data-ab="${d.id}">Abonar</button><button class="edit" data-ed="${d.id}" aria-label="Editar ${esc(d.nombre)}">${ic('pen')}</button></div></div>`; }).join('');
+          <button class="pill sm" data-ab="${d.id}">${d.tipo==='debo'?'Pagué':'Me pagaron'}</button><button class="edit" data-ed="${d.id}" aria-label="Editar ${esc(d.nombre)}">${ic('pen')}</button></div></div>`; }).join('');
 
   /* ahorros */
-  $('#fondo').innerHTML = `<div class="lab">Fondo de emergencia · ${D.fondo.meses||3} meses de gastos fijos</div>
+  $('#fondo').innerHTML = `<div class="lab">Fondo de emergencia · ${D.fondo.meses||3} meses de ${fi.manual?'tus gastos fijos':'tus gastos'}</div>
     ${money(D.fondo.ahorrado)}
-    ${fi.meta ? `<p style="margin:6px 0 12px;color:#ffffffc0">de ${esc(fmt(fi.meta))} · promedio de fijos ${esc(fmt(fi.prom))} al mes</p>
+    ${fi.meta ? `<p style="margin:6px 0 12px;color:#ffffffc0">de ${esc(fmt(fi.meta))} · ${fi.manual?'gastos fijos':'promedio de gastos'} ${esc(fmt(fi.prom))} al mes</p>
       <div class="bar" style="height:12px;background:#00000055"><i style="width:${fi.pct}%;background:#fff"></i></div>
       <div class="chips"><span class="chip">${fi.completo ? '¡Completo! Ya puedes ir por las compras grandes' : 'Faltan ' + esc(fmt(fi.falta))}</span></div>`
-      : `<p style="margin:8px 0;color:#ffffffc0">Escribe tus gastos fijos en Meses y aquí se calcula la meta.</p>`}
-    <div class="row" style="margin-bottom:0"><button class="pill main" id="abFondo">Abonar al fondo</button><button class="pill" id="edFondo" style="background:#00000055;color:#fff">Ajustar</button></div>`;
+      : `<p style="margin:8px 0;color:#ffffffc0">Toca «Ajustar» y escribe cuánto son tus gastos fijos al mes (arriendo, servicios, transporte…), o anota tus gastos en Diario y se calcula solo.</p>`}
+    <div class="row" style="margin-bottom:0"><button class="pill main" id="abFondo">Abonar al fondo</button><button class="pill glass" id="edFondo">Ajustar</button></div>`;
   $('#tMetas').innerHTML = !D.metas.length ? `<div class="empty">Agrega metas de ahorro: un viaje, estudio, un computador…</div>` :
     `<div class="grid g2">` + D.metas.map(g => { const p = g.objetivo ? Math.min(100,g.ahorrado/g.objetivo*100) : 0;
       return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${esc(g.nombre)}</b>${g.fecha?`<div class="dim" style="font-size:13px">${esc(g.fecha)}</div>`:''}</div>
@@ -532,8 +628,9 @@ function render(){
       <div class="bar"><i style="width:${p}%"></i></div>
       <div class="row" style="margin-bottom:0"><button class="pill sm" data-am="${g.id}">Abonar</button><span class="soft" style="font-size:14px">${Math.round(p)}%</span></div></div>`; }).join('') + `</div>`;
 
+  /* ajustes */
+  for (const t of ['out','in']) $(t==='out'?'#tgOut':'#tgIn').innerHTML = D.tags[t].map(g=>`<button class="x" data-rmtag="${t}|${esc(g)}" aria-label="Quitar etiqueta ${esc(g)}">${esc(g)} ✕</button>`).join('') || '<span class="dim">Sin etiquetas</span>';
   $('#umbral').value = D.umbralGrande.toLocaleString('es-CO'); $('#pct').value = D.pctFondo;
-  setEstado(art ? 'Tus datos se guardan solos.' : 'Tus datos se guardan solos en este teléfono.');
 }
 
 /* ---------- eventos ---------- */
@@ -543,18 +640,29 @@ $('#addDeuda').onclick = () => dialog('Nueva deuda', F_DEUDA, {tipo:'debo'}, o =
 $('#addMeta').onclick = () => dialog('Nueva meta', F_META, {}, o => change(()=>D.metas.push({id:uid(),...o}), 'Meta agregada'));
 
 document.addEventListener('click', e => {
+  const mv = e.target.closest('[data-mov]');
+  if (mv) { const m = byId(D.mov, mv.dataset.mov); if (m) movDialog(m.t, m); return; }
   const t = e.target.closest('button'); if (!t) return;
   const ds = t.dataset;
+  if (ds.add) movDialog(ds.add);
+  if (ds.pick != null) { $('#f_tag').value = ds.pick; t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===t)); }
+  if (ds.y) { VY += +ds.y; render(); }
+  if (ds.m) { VM += +ds.m; if (VM < 0) { VM = 11; VY--; } if (VM > 11) { VM = 0; VY++; } fMov = 'todos'; render(); }
+  if (ds.fm) { fMov = ds.fm; render(); }
   if (ds.f) { filtro = ds.f; render(); }
   if (ds.ms) { mesSel = +ds.ms; render(); }
+  if (ds.rmtag) { const [tt, g] = ds.rmtag.split('|'); change(()=>D.tags[tt] = D.tags[tt].filter(x=>x!==g), 'Etiqueta quitada de la lista'); }
   if (ds.ec) { const c = byId(D.compras, ds.ec);
     dialog('Editar compra', F_COMPRA, c, o => change(()=>Object.assign(c,o), 'Compra actualizada'),
-      () => change(()=>D.compras = D.compras.filter(x=>x!==c), 'Compra eliminada')); }
+      () => change(()=>{ D.compras = D.compras.filter(x=>x!==c); D.mov = D.mov.filter(x=>x.compra!==c.id); }, 'Compra eliminada')); }
   if (ds.chk) { const c = byId(D.compras, ds.chk);
-    if (c.hecha) change(()=>{ c.hecha=false; delete c.real; delete c.mesCompra; }, 'Desmarcada');
-    else dialog('¡Comprado! ' + c.nombre, [{k:'real',l:'¿Cuánto pagaste? (COP)',t:'cop'},{k:'mesCompra',l:'¿En qué mes?',t:'mes'}],
-      {real:c.precio, mesCompra: c.mesPlan!==''&&c.mesPlan!=null ? c.mesPlan : mesActual()},
-      o => change(()=>{ c.hecha=true; c.real=o.real||c.precio; c.mesCompra=o.mesCompra; }, 'Compra marcada'), null, 'Listo'); }
+    if (c.hecha) change(()=>{ c.hecha=false; delete c.real; delete c.mesCompra; D.mov = D.mov.filter(x=>x.compra!==c.id); }, 'Desmarcada y quitada de los gastos');
+    else dialog('¡Comprado! ' + c.nombre, [{k:'real',l:'¿Cuánto pagaste?',t:'cop',big:1},{k:'fecha',l:'¿Qué día?',t:'date'},{k:'tag',l:'Etiqueta del gasto',t:'tag',tt:'out'}],
+      {real:c.precio, fecha:hoyISO(), tag:'Compras'},
+      o => change(()=>{ const monto = o.real||c.precio, tag = o.tag||'Compras';
+        c.hecha=true; c.real=monto; c.mesCompra=ymd(o.fecha).m;
+        if (!D.tags.out.includes(tag)) D.tags.out.push(tag);
+        D.mov.push({id:uid(),t:'out',monto,fecha:o.fecha,tag,nota:c.nombre,compra:c.id}); }, 'Comprado y anotado como gasto'), null, 'Listo'); }
   if (ds.ed) { const d = byId(D.deudas, ds.ed);
     dialog('Editar deuda', F_DEUDA, d, o => change(()=>Object.assign(d,o), 'Deuda actualizada'),
       () => change(()=>D.deudas = D.deudas.filter(x=>x!==d), 'Deuda eliminada')); }
@@ -564,46 +672,39 @@ document.addEventListener('click', e => {
       () => change(()=>D.metas = D.metas.filter(x=>x!==g), 'Meta eliminada')); }
   if (ds.am) { const g = byId(D.metas, ds.am); abono('Abonar a ' + g.nombre, v => change(()=>g.ahorrado=(g.ahorrado||0)+v, 'Abono registrado')); }
   if (t.id === 'abFondo') abono('Abonar al fondo de emergencia', v => change(()=>D.fondo.ahorrado+=v, 'Abono al fondo registrado'));
-  if (t.id === 'edFondo') dialog('Ajustar fondo de emergencia', [{k:'meses',l:'¿Cuántos meses de gastos fijos?',t:'sel',o:[['3','3 meses'],['4','4 meses'],['6','6 meses']]},{k:'ahorrado',l:'Lo que llevas ahorrado (COP)',t:'cop'}],
-      D.fondo, o => change(()=>{ D.fondo.meses=+o.meses; D.fondo.ahorrado=o.ahorrado; }, 'Fondo actualizado'));
+  if (t.id === 'edFondo') dialog('Ajustar fondo de emergencia', [
+      {k:'fijos',l:'Tus gastos fijos al mes (déjalo vacío para usar el promedio de tus gastos)',t:'cop'},
+      {k:'meses',l:'¿Cuántos meses quieres cubrir?',t:'sel',o:[['3','3 meses'],['4','4 meses'],['6','6 meses']]},
+      {k:'ahorrado',l:'Lo que llevas ahorrado',t:'cop'}],
+      D.fondo, o => change(()=>{ D.fondo.fijos=o.fijos; D.fondo.meses=+o.meses; D.fondo.ahorrado=o.ahorrado; }, 'Fondo actualizado'));
 });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.mov) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.mes != null) change(()=>D.meses[+t.dataset.mes][t.dataset.k] = num(t.value));
   if (t.id === 'umbral') change(()=>D.umbralGrande = num(t.value));
   if (t.id === 'pct') change(()=>D.pctFondo = Math.min(100, Math.max(0, num(t.value))));
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.mes != null) e.target.blur(); });
 
 /* respaldo */
 const json = () => JSON.stringify(D, null, 1);
 const msgR = t => $('#msgResp').textContent = t;
 $('#bajar').onclick = async () => {
-  const name = 'finanzas-2027-' + new Date().toLocaleDateString('en-CA') + '.json';
-  try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({filename:name, data:json()}); msgR('Copia guardada.'); return; } } catch(e) {}
+  const name = 'mis-finanzas-' + hoyISO() + '.json';
   try { const file = new File([json()], name, {type:'application/json'});
-    if (navigator.canShare?.({files:[file]})) { await navigator.share({files:[file], title:'Copia de Mis finanzas 2027'}); msgR('Copia lista. Elige «Guardar en Archivos» para tenerla a salvo.'); return; } } catch(e) { if (e.name === 'AbortError') return; }
+    if (navigator.canShare?.({files:[file]})) { await navigator.share({files:[file], title:'Copia de Mis finanzas'}); msgR('Copia lista. Elige «Guardar en Archivos» para tenerla a salvo.'); return; } } catch(e) { if (e.name === 'AbortError') return; }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()],{type:'application/json'})); a.download = name; document.body.append(a); a.click(); a.remove(); msgR('Copia descargada.'); } catch(e) { msgR('No se pudo guardar; usa «Copiar datos».'); }
 };
 $('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(json()); msgR('Datos copiados. Pégalos en una nota para guardarlos.'); } catch(e) { msgR('No se pudo copiar.'); } };
 $('#subir').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.meses)) throw 0; change(()=>D = norm(d), 'Copia cargada'); msgR('Copia cargada.'); }
+  try { const d = JSON.parse(await f.text()); if (!d || typeof d !== 'object' || !(Array.isArray(d.mov) || Array.isArray(d.meses))) throw 0; change(()=>D = norm(d), 'Copia cargada'); msgR('Copia cargada.'); }
   catch(err) { msgR('Ese archivo no es una copia de esta app.'); }
   e.target.value = '';
 };
-$('#borrarTodo').onclick = () => dialog('¿Borrar todos los datos?', [], {}, () => change(()=>D = norm({v:1,meses:[],compras:[],deudas:[],metas:[],fondo:{meses:3,ahorrado:0}}), 'Datos borrados'), null, 'Sí, borrar');
+$('#borrarTodo').onclick = () => dialog('¿Borrar todos los datos?', [], {}, () => change(()=>D = norm(), 'Datos borrados'), null, 'Sí, borrar');
 
 route(); render();
-try { const y = sessionStorage.getItem(KEY+'y'); if (y) { sessionStorage.removeItem(KEY+'y'); scrollTo({top:+y,behavior:'instant'}); } } catch(e) {}
-
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.endsWith('claudeusercontent.com')) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-if (window.claude?.use) window.claude.use('artifact').then(a => {
-  if (!a) return; art = a; render();
-  if ((D.guardado||0) > (embedded.guardado||0)) { clearTimeout(timer); timer = setTimeout(publish, 1500); }
-}).catch(()=>{});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

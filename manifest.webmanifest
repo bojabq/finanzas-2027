@@ -1,7 +1,7 @@
 {
-  "name": "Mis finanzas 2027",
+  "name": "Mis finanzas",
   "short_name": "Finanzas",
-  "description": "Compras, meses, deudas y ahorros de 2027 en pesos colombianos.",
+  "description": "Ingresos y gastos diarios con etiquetas, compras, deudas y ahorros en pesos colombianos.",
   "lang": "es-CO",
   "start_url": "./",
   "scope": "./",
